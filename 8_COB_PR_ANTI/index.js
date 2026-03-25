@@ -1,5 +1,5 @@
 // ## VARIÁVEIS DE DADOS - INÍCIO ##
-const userCrmKey =  'userCrmKey';
+const userCrmKey = 'userCrmKey';
 const defaultOptionForSelect = 'Seleccionar...';
 
 const styles = `
@@ -252,74 +252,74 @@ const styles = `
 `;
 
 const typificationOptionsData = {
-  "CIERRE DE GESTION": {
-    "Compromiso de pago": [],
-    "Pago Telefonico": [],
-    "Compromiso de pago por fuera de campana": [],
-    "No Acepta / Fuera de politica": [],
-    "No aplica gestion": [],
-    "Retirar de gestion": [
-      "Cliente Molesto",
-      "Reporta pago",
-      "Clienteal dia"
+    "CIERRE DE GESTION": {
+        "Compromiso de pago": [],
+        "Pago Telefonico": [],
+        "Compromiso de pago por fuera de campana": [],
+        "No Acepta / Fuera de politica": [],
+        "No aplica gestion": [],
+        "Retirar de gestion": [
+            "Cliente Molesto",
+            "Reporta pago",
+            "Clienteal dia"
+        ],
+        "Recordacion compromiso": [],
+    },
+
+    "RELLAMAR": [
+        "Volver a llamar",
+        "Pide que lo llamen despues",
+        "No aplica gestion",
+        "No lo conocen",
+        "Cliente cuelga",
+        "Llamada muda"
     ],
-    "Recordacion compromiso": [],
-  },
 
-  "RELLAMAR": [
-    "Volver a llamar",
-    "Pide que lo llamen despues",
-    "No aplica gestion",
-    "No lo conocen",
-    "Cliente cuelga",
-    "Llamada muda"
-  ],
-
-  "NO CONTACTO MANUAL": [
-    "Tono sin respuesta - manual",
-    "Contestador automatico - manual",
-    "Anuncia de telefonia - manual",
-    "Ocupado - manual",
-    "Sin tono de marcacion - manual"
-  ]
+    "NO CONTACTO MANUAL": [
+        "Tono sin respuesta - manual",
+        "Contestador automatico - manual",
+        "Anuncia de telefonia - manual",
+        "Ocupado - manual",
+        "Sin tono de marcacion - manual"
+    ]
 };
 
 const motivoOptionsData = {
-  "CIERRE DE GESTION": {
-    "No Acepta / Fuera de politica": {
-      "Economicos": [
-        "Problema Economico",
-        "Desempleado",
-        "Aumento Precios"
-      ],
-      "Facturacion": [
-        "No coincide vecimiento de factura con flujo de caja",
-        "Novedades em la recepción de la factura",
-        "Inconformidad con el valor facturado",
-        "Carga y/o baja de paquetes premium"
-      ],
-      "Personales": [
-        "Estaba de viaje",
-        "Olvido pagar",
-        "Calamidad/Enfermedad/Muerte/Titular Fallecido"
-      ],
-      "Servicio": [
-        "Problemas Tecnicos",
-        "No utiliza el Servicio",
-        "Pendiente de Cancelacion u oferta de retención",
-        "Informacion errada em la venta/servicio",
-        "Inconvenientes con el recaudo"
-      ],
-      "Otros": [
-        "Situación extraordinaria",
-        "Suscriptor no brinda información",
-        "Encargado tercera persona",
-        "Solicita cancelacion",
-        "Desastre natural",
-        "No define fecha de Pago"
-      ]
+    "CIERRE DE GESTION": {
+        "No Acepta / Fuera de politica": {
+            "Economicos": [
+                "Problema Economico",
+                "Desempleado",
+                "Aumento Precios"
+            ],
+            "Facturacion": [
+                "No coincide vecimiento de factura con flujo de caja",
+                "Novedades em la recepción de la factura",
+                "Inconformidad con el valor facturado",
+                "Carga y/o baja de paquetes premium"
+            ],
+            "Personales": [
+                "Estaba de viaje",
+                "Olvido pagar",
+                "Calamidad/Enfermedad/Muerte/Titular Fallecido"
+            ],
+            "Servicio": [
+                "Problemas Tecnicos",
+                "No utiliza el Servicio",
+                "Pendiente de Cancelacion u oferta de retención",
+                "Informacion errada em la venta/servicio",
+                "Inconvenientes con el recaudo"
+            ],
+            "Otros": [
+                "Situación extraordinaria",
+                "Suscriptor no brinda información",
+                "Encargado tercera persona",
+                "Solicita cancelacion",
+                "Desastre natural",
+                "No define fecha de Pago"
+            ]
+        }
     }
-  }
 };
 
 const lugarValues = ["MiDirectv", "Sistema automatico", "Efectivo (puntos aliados)", "Banco", "Correo postal", "Cuenta ahorro/Cheque/TC"]
@@ -360,18 +360,21 @@ const nombreRefField = document.getElementById("nombreReferenciaField");
 const motivosCard = document.getElementById("motivosCard");
 const convenioCard = document.getElementById("convenioCard");
 const botaoEnvio = document.getElementById('botaoEnvio');
+
+const fechaTexto = document.getElementById('fechaTexto');
+const valorTexto = document.getElementById('valorTexto');
 // ## VARIÁVEIS DE ELEMENTOS - FIM ##
 
 
 // ## FUNÇÕES - INÍCIO ##
-function loadCss(){
+function loadCss() {
     const styleSheet = document.createElement('style');
     styleSheet.type = 'text/css';
     styleSheet.innerText = styles;
     document.head.appendChild(styleSheet);
 }
 
-function initForm(){
+function initForm() {
     loadCss();
 
     tipoGestionSelect.innerHTML = getDefaultOption();
@@ -390,52 +393,51 @@ function initForm(){
     convenioCard.style.display = "none";
     validateForm();
 
-    if(localStorage.getItem(userCrmKey) !== null)
-    {
+    if (localStorage.getItem(userCrmKey) !== null) {
         usuarioCrmInput.value = localStorage.getItem(userCrmKey);
     }
 };
 
-function getDefaultOption(){
+function getDefaultOption() {
     return `<option disabled selected hidden>${defaultOptionForSelect}</option>`;
 }
 
-function createOptionElement(text){
+function createOptionElement(text) {
     return `<option>${text}</option>`
 }
 
-function validateForm(){
+function validateForm() {
     botaoEnvio.style.display = 'none';
 
     let isValid = true;
 
     let isResultadoEmpty = resultadoSelect.value.trim() === '' || resultadoSelect.value === defaultOptionForSelect;
-    if(isResultadoEmpty) isValid= false;
-    
+    if (isResultadoEmpty) isValid = false;
+
     let isThereFeedBack = feedBackField.style.display != 'none';
     let isFeedBackEmpty = feedBackSelect.value === defaultOptionForSelect || feedBackSelect.value.trim() === '';
-    if(isThereFeedBack && isFeedBackEmpty) isValid = false;
+    if (isThereFeedBack && isFeedBackEmpty) isValid = false;
 
     let isThereMotivo = motivosCard.style.display != 'none';
     let isMotivoEmpty = motivoSelect.value === defaultOptionForSelect || motivoSelect.value.trim() === '';
-    if(isThereMotivo && isMotivoEmpty) isValid = false;
+    if (isThereMotivo && isMotivoEmpty) isValid = false;
 
-    let isSubMotivoEmpty =  subMotivoSelect.value === defaultOptionForSelect || subMotivoSelect.value.trim() === '';
-    if(isThereMotivo && !isMotivoEmpty && isSubMotivoEmpty) isValid = false;
+    let isSubMotivoEmpty = subMotivoSelect.value === defaultOptionForSelect || subMotivoSelect.value.trim() === '';
+    if (isThereMotivo && !isMotivoEmpty && isSubMotivoEmpty) isValid = false;
 
     let isThereConvenio = convenioCard.style.display != 'none';
     let isValorEmpty = valorInput.value.trim() === '';
-    if(isThereConvenio && isValorEmpty) isValid = false;
+    if (isThereConvenio && isValorEmpty) isValid = false;
 
-    let isThereLugar = lugarField.style.display !='none';
+    let isThereLugar = lugarField.style.display != 'none';
     let isLugarEmpty = lugarSelect.value === defaultOptionForSelect || lugarSelect.value.trim() === '';
-    if(isThereConvenio && isThereLugar && !isValorEmpty && isLugarEmpty) isValid = false;
+    if (isThereConvenio && isThereLugar && !isValorEmpty && isLugarEmpty) isValid = false;
 
-    let isThereNombreRef = nombreRefField.style.display !='none';
+    let isThereNombreRef = nombreRefField.style.display != 'none';
     let isNombreRefEmpty = nombreRefInput.value.trim() === '';
-    if(isThereConvenio && isThereNombreRef && isNombreRefEmpty) isValid = false;
+    if (isThereConvenio && isThereNombreRef && isNombreRefEmpty) isValid = false;
 
-    if(isValid){
+    if (isValid) {
         botaoEnvio.style.display = 'inline-block';
     }
 }
@@ -443,11 +445,11 @@ function validateForm(){
 
 
 // ## EVENTOS DE MUDANÇAS - INÍCIO ##
-tipoGestionSelect.addEventListener('change', function() { 
-    feedBackField.style.display="none";
-    lugarField.style.display="none";
-    motivosCard.style.display="none";
-    convenioCard.style.display="none";
+tipoGestionSelect.addEventListener('change', function () {
+    feedBackField.style.display = "none";
+    lugarField.style.display = "none";
+    motivosCard.style.display = "none";
+    convenioCard.style.display = "none";
 
     const selectedType = this.value;
 
@@ -459,7 +461,7 @@ tipoGestionSelect.addEventListener('change', function() {
         if (Array.isArray(options)) {
             options.forEach(item => resultadoSelect.innerHTML += createOptionElement(item));
         } else {
-             Object.keys(options).forEach(root => {
+            Object.keys(options).forEach(root => {
                 resultadoSelect.innerHTML += createOptionElement(root);
             });
         }
@@ -472,13 +474,13 @@ tipoGestionSelect.addEventListener('change', function() {
     validateForm();
 });
 
-resultadoSelect.addEventListener('change', function() {
-    feedBackField.style.display="none";
-    lugarField.style.display="none";
-    nombreRefField.style.display="none";
-    nombreRefField.value='';
-    motivosCard.style.display="none";
-    convenioCard.style.display="none";
+resultadoSelect.addEventListener('change', function () {
+    feedBackField.style.display = "none";
+    lugarField.style.display = "none";
+    nombreRefField.style.display = "none";
+    nombreRefField.value = '';
+    motivosCard.style.display = "none";
+    convenioCard.style.display = "none";
     lugarSelect.disabled = false;
 
     const selectedType = this.value;
@@ -486,41 +488,41 @@ resultadoSelect.addEventListener('change', function() {
     let isThereMotivoOption = motivoOptionsData[tipoGestionSelect.value]?.hasOwnProperty(selectedType);
 
     let isThereFeedBackOption = typificationOptionsData[tipoGestionSelect.value]?.hasOwnProperty(selectedType)
-                                && typificationOptionsData[tipoGestionSelect.value][selectedType].length!=0;
+        && typificationOptionsData[tipoGestionSelect.value][selectedType].length != 0;
 
     let isThereConvenioOption = lugarOptionsData[tipoGestionSelect.value]?.hasOwnProperty(selectedType);
 
-    if(isThereFeedBackOption){
+    if (isThereFeedBackOption) {
         const feedBackOptions = typificationOptionsData[tipoGestionSelect.value][selectedType];
 
         feedBackSelect.innerHTML = getDefaultOption();
         feedBackOptions.forEach(item => feedBackSelect.innerHTML += createOptionElement(item));
 
         feedBackSelect.disabled = false;
-        feedBackField.style.display="flex";
-    }else{
-        feedBackField.style.display="none";
+        feedBackField.style.display = "flex";
+    } else {
+        feedBackField.style.display = "none";
         feedBackSelect.disabled = true;
     }
 
-    if(isThereConvenioOption){
+    if (isThereConvenioOption) {
         const selectedConvenio = lugarOptionsData[tipoGestionSelect.value][selectedType];
 
-        if(selectedConvenio.values.length!=0){  
+        if (selectedConvenio.values.length != 0) {
             lugarField.style.display = "flex";
             lugarSelect.innerHTML = getDefaultOption();
             selectedConvenio.values.forEach(item => lugarSelect.innerHTML += createOptionElement(item));
             lugarSelect.disabled = false;
         }
 
-        if(selectedConvenio.isThereNombreRef){
+        if (selectedConvenio.isThereNombreRef) {
             nombreRefField.style.display = "flex";
         }
 
         convenioCard.style.display = "block"
     }
 
-    if(isThereMotivoOption){
+    if (isThereMotivoOption) {
         const motivoOptions = motivoOptionsData[tipoGestionSelect.value][selectedType];
 
         motivoSelect.innerHTML = getDefaultOption();
@@ -528,7 +530,7 @@ resultadoSelect.addEventListener('change', function() {
         if (Array.isArray(motivoOptions)) {
             motivoOptions.forEach(item => motivoSelect.innerHTML += createOptionElement(item));
         } else {
-             Object.keys(motivoOptions).forEach(root => {
+            Object.keys(motivoOptions).forEach(root => {
                 motivoSelect.innerHTML += createOptionElement(root);
             });
         }
@@ -536,22 +538,22 @@ resultadoSelect.addEventListener('change', function() {
         subMotivoSelect.innerHTML = '';
         subMotivoSelect.disabled = true;
         motivoSelect.disabled = false;
-        motivosCard.style.display="block";
-    }else{
+        motivosCard.style.display = "block";
+    } else {
         motivoSelect.disabled = true;
-        motivosCard.style.display="none";
+        motivosCard.style.display = "none";
     }
 
     validateForm();
 });
 
-motivoSelect.addEventListener('change', function() {
+motivoSelect.addEventListener('change', function () {
     const selectedType = this.value;
 
     subMotivoSelect.innerHTML = getDefaultOption();
 
     let isThereSubMotivos = motivoOptionsData[tipoGestionSelect.value][resultadoSelect.value].hasOwnProperty(selectedType)
-                            && motivoOptionsData[tipoGestionSelect.value][resultadoSelect.value][selectedType].length!=0;
+        && motivoOptionsData[tipoGestionSelect.value][resultadoSelect.value][selectedType].length != 0;
 
 
     if (isThereSubMotivos) {
@@ -560,7 +562,7 @@ motivoSelect.addEventListener('change', function() {
         if (Array.isArray(subMotivoOptions)) {
             subMotivoOptions.forEach(item => subMotivoSelect.innerHTML += createOptionElement(item));
         } else {
-             Object.keys(subMotivoOptions).forEach(root => {
+            Object.keys(subMotivoOptions).forEach(root => {
                 subMotivoSelect.innerHTML += createOptionElement(root);
             });
         }
@@ -572,28 +574,38 @@ motivoSelect.addEventListener('change', function() {
     validateForm();
 });
 
-feedBackSelect.addEventListener('change', function() {
+feedBackSelect.addEventListener('change', function () {
     validateForm();
 });
 
-subMotivoSelect.addEventListener('change', function() {
+subMotivoSelect.addEventListener('change', function () {
     validateForm();
 });
 
-valorInput.addEventListener('input', function() {
+valorInput.addEventListener('input', function () {
     validateForm();
 });
 
-lugarSelect.addEventListener('change', function() {
+lugarSelect.addEventListener('change', function () {
     validateForm();
 });
 
-nombreRefInput.addEventListener('input', function() {
+nombreRefInput.addEventListener('input', function () {
     validateForm();
 });
 
-usuarioCrmInput.addEventListener('input', function() {
+usuarioCrmInput.addEventListener('input', function () {
     localStorage.setItem(userCrmKey, this.value);
+});
+
+document.querySelector('#fechaInput').addEventListener('change', function () {
+    fechaTexto.value = this.value;
+    validateForm();
+});
+
+document.querySelector('#valorInput').addEventListener('input', function () {
+    valorTexto.value = this.value;
+    validateForm();
 });
 // ## EVENTOS DE MUDANÇAS - FIM ##
 
