@@ -2,13 +2,19 @@
 
 ## 1. Sobre o projeto
 
-Este repositório contém os scripts JavaScript (`.js`) responsáveis pela **estilização, personalização e implementação de comportamentos dinâmicos das telas de tabulação** utilizadas no atendimento de chamadas das operações da Illumia (Sky).
+Este repositório contém os scripts JavaScript (`.js`) responsáveis pela estilização, personalização e implementação de comportamentos dinâmicos das telas de tabulação utilizadas no atendimento de chamadas de voz da operação Illumia (Sky).
 
 Os scripts são disponibilizados por meio de um repositório público no GitHub e distribuídos diretamente via [jsDelivr](https://www.jsdelivr.com/), uma CDN (Content Delivery Network) que permite o carregamento dos arquivos sem a necessidade de manter um servidor próprio para hospedagem.
 
-## 2. Repositórios
+**Importante:** Este repositório contém exclusivamente os scripts JavaScript. Os arquivos HTML que compõem a estrutura das telas são mantidos em um repositório separado.
 
-O código-fonte é mantido em dois repositórios remotos, cada um com uma finalidade específica:
+Para acessar os arquivos HTML, consulte:
+
+- **Bitbucket – Armazenamento das telas HTML:** https://bitbucket.org/bettaps/telas_tabulador_illumia/src/main/
+
+## 2. Repositórios dos scripts
+
+O código-fonte dos scripts é mantido em dois repositórios remotos, cada um com uma finalidade específica:
 
 | Ambiente | Plataforma | Finalidade |
 |---|---|---|
@@ -38,12 +44,14 @@ Sempre que houver qualquer modificação nos scripts, é necessário atualizar *
 3. Publicar as mesmas alterações no repositório público do GitHub, garantindo a atualização da versão disponibilizada em produção via CDN.
 4. Verificar se os arquivos publicados estão acessíveis e se as alterações foram aplicadas corretamente.
 
+Caso as alterações também envolvam a estrutura ou o conteúdo das telas HTML, consulte o repositório específico das telas e siga seu respectivo processo de manutenção e publicação.
+
 ## 5. Atenção
 
-**É obrigatório manter os dois repositórios sincronizados.**
+**É obrigatório manter os dois repositórios de scripts sincronizados.**
 
 O GitHub é utilizado como origem para distribuição dos scripts em produção. Portanto, atualizar somente o Bitbucket não disponibiliza as alterações para as aplicações que consomem os arquivos via jsDelivr.
 
-Da mesma forma, manter alterações apenas no GitHub compromete a consistência do código-fonte armazenado no Bitbucket.
+Da mesma forma, manter alterações apenas no GitHub compromete a consistência do código-fonte armazenado no Bitbucket. **Sempre que houver uma publicação, certifique-se de que ambos os repositórios estejam atualizados.**
 
-Sempre que houver uma publicação, certifique-se de que ambos os repositórios estejam atualizados.
+Lembre-se de que os arquivos HTML são mantidos separadamente e possuem seu próprio processo de armazenamento e publicação na NICE CXone.
