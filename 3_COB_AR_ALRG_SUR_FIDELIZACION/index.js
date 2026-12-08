@@ -284,13 +284,13 @@ const typificationOptionsData = {
     "Pide que lo llamen despues",
     "Volver a llamar",
     "No lo conocen",
-    "cliente cuelga",
+    "Cliente cuelga",
     "Llamada muda"
   ],
 
   "NO CONTACTO MANUAL": [
     "Tono sin respuesta - manual",
-    "Contestador automatico - manual",
+    "Contestador Automatico - manual",
     "Anuncia de telefonia - manual",
     "Ocupado - manual",
     "Sin tono de marcacion - manual"

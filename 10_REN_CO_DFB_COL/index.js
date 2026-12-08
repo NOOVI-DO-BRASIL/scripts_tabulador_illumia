@@ -270,11 +270,11 @@ const optionsData = {
     "Pide que lo llamen despues",
     "Volver a llamar",
     "No lo conocen",
-    "Llama muda"
+    "Llamada muda"
   ],
   "NO CONTACTO MANUAL": [
     "Tono sin respuesta - manual",
-    "Contestador automatico - manual",
+    "Contestador Automatico - manual",
     "Anuncia de telefonia - manual",
     "Ocupado - manual",
     "Sin tono de marcacion - manual"

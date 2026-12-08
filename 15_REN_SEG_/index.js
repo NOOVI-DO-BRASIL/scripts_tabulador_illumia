@@ -268,7 +268,7 @@ const typificationOptionsData = {
     "Ya gestionado": []
   },
   "RELLAMAR": [
-    "Pide que llo llamen despue",
+    "Pide que lo llamen despues",
     "Volver a llamar",
     "No lo conocen",
     "Llamada muda"
@@ -278,7 +278,7 @@ const typificationOptionsData = {
     "Contestador Automatico - manual",
     "Anuncia de telefonia - manual",
     "Ocupado - manual",
-    "Sin ton de marcacion - manual"
+    "Sin tono de marcacion - manual"
   ]
 };
 

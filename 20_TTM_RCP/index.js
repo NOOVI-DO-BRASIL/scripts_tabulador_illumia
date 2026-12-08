@@ -307,12 +307,12 @@ const optionsData = {
     "Mensaje con tercero",
     "No lo conocen",
     "Cliente cuelga",
-    "Llama muda"
+    "Llamada muda"
   ],
 
   "NO CONTACTO MANUAL": [
-    "Tono si respuesta - manual",
-    "Contestador automatico - manual",
+    "Tono sin respuesta - manual",
+    "Contestador Automatico - manual",
     "Anuncia de telefonia - manual",
     "Ocupado - manual",
     "Sin tono de marcacion - manual"

@@ -276,7 +276,7 @@ const typificationOptionsData = {
 
     "NO CONTACTO MANUAL": [
         "Tono sin respuesta - manual",
-        "Contestador automatico - manual",
+        "Contestador Automatico - manual",
         "Anuncia de telefonia - manual",
         "Ocupado - manual",
         "Sin tono de marcacion - manual"

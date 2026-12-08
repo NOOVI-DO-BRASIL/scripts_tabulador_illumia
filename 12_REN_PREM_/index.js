@@ -278,7 +278,7 @@ const typificationOptionsData = {
     "Contestador Automatico - manual",
     "Anuncia de telefonia - manual",
     "Ocupado - manual",
-    "Sin ton de marcacion - manual"
+    "Sin tono de marcacion - manual"
   ]
 };
 
